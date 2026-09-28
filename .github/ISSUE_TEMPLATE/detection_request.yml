@@ -1,0 +1,26 @@
+name: Detection request / false positive
+description: Propose a new detection, or report a rule that fires on benign activity
+labels: [detection]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - New detection
+        - False positive
+        - False negative (should have fired, didn't)
+    validations:
+      required: true
+  - type: input
+    id: attack
+    attributes:
+      label: MITRE ATT&CK technique
+      placeholder: e.g. T1110
+  - type: textarea
+    id: detail
+    attributes:
+      label: Details
+      description: The behaviour, the log source, and sample events (redact anything sensitive).
+    validations:
+      required: true
